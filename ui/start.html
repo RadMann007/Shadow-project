@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouvel onglet</title>
+<style>
+  :root {
+    color-scheme: dark light;
+    --bg: #0e1016;
+    --fg: #eef0f7;
+    --muted: #8f96a8;
+    --faint: #5d6477;
+    --card: rgba(255, 255, 255, .045);
+    --card-hover: rgba(255, 255, 255, .075);
+    --border: rgba(255, 255, 255, .09);
+    --border-strong: rgba(255, 255, 255, .17);
+    --accent: #8ea0ff;
+    --accent-2: #67e8f9;
+    --accent-soft: rgba(142, 160, 255, .18);
+    --fav-bg: hsl(var(--hue, 230) 65% 60% / .18);
+    --fav-fg: hsl(var(--hue, 230) 85% 76%);
+    --kbd-bg: rgba(255, 255, 255, .07);
+    --glow-a: rgba(142, 160, 255, .16);
+    --glow-b: rgba(103, 232, 249, .07);
+    --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f6fb;
+      --fg: #171a24;
+      --muted: #636b80;
+      --faint: #9aa1b3;
+      --card: rgba(255, 255, 255, .72);
+      --card-hover: #ffffff;
+      --border: rgba(20, 25, 50, .09);
+      --border-strong: rgba(20, 25, 50, .17);
+      --accent: #5563e8;
+      --accent-2: #0ea5b7;
+      --accent-soft: rgba(85, 99, 232, .13);
+      --fav-bg: hsl(var(--hue, 230) 70% 60% / .14);
+      --fav-fg: hsl(var(--hue, 230) 60% 38%);
+      --kbd-bg: rgba(15, 20, 40, .06);
+      --glow-a: rgba(142, 160, 255, .24);
+      --glow-b: rgba(103, 232, 249, .14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--fg);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(1000px 620px at 50% -8%, var(--glow-a), transparent 62%),
+      radial-gradient(820px 520px at 92% 108%, var(--glow-b), transparent 62%),
+      var(--bg);
+    overflow-x: hidden;
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; opacity: .55; }
+  .stars span {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--fg);
+    opacity: .25;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%, 100% { opacity: .1; } 50% { opacity: .45; } }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 28px 16px;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .mark {
+    width: 92px;
+    height: 92px;
+    margin-bottom: 14px;
+    filter: drop-shadow(0 12px 28px rgba(142, 160, 255, .28));
+    animation: float 7s ease-in-out infinite;
+  }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  h1 {
+    margin: 0;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.1;
+    background: linear-gradient(120deg, var(--fg) 20%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tagline { margin: 10px 0 30px; color: var(--muted); font-size: 14.5px; letter-spacing: .01em; }
+
+  form {
+    width: 100%;
+    max-width: 620px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px 0 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(14px);
+    transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  form:hover { border-color: var(--border-strong); }
+  form:focus-within {
+    background: var(--card-hover);
+    border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+    box-shadow: 0 0 0 4px var(--accent-soft), 0 16px 40px rgba(0, 0, 0, .18);
+  }
+  form svg { flex: none; width: 19px; height: 19px; color: var(--muted); }
+  #q {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--fg);
+    font: 15.5px var(--font);
+  }
+  #q::placeholder { color: var(--faint); }
+  .go {
+    flex: none;
+    height: 34px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent-2)));
+    color: #fff;
+    font: 600 12.5px var(--font);
+    letter-spacing: .02em;
+    cursor: pointer;
+    transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+  }
+  .go:hover { filter: brightness(1.08); }
+  .go:active { transform: scale(.96); }
+
+  .links {
+    width: 100%;
+    max-width: 620px;
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 640px) { .links { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 15px 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    text-decoration: none;
+    color: var(--fg);
+    transition: background .14s ease, border-color .14s ease, transform .14s ease;
+  }
+  .card:hover { background: var(--card); border-color: var(--border); transform: translateY(-2px); }
+  .card-ico {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 7px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: var(--fav-bg);
+    color: var(--fav-fg);
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px hsl(var(--hue, 230) 70% 65% / .18);
+  }
+  .card-name { font-size: 12.5px; font-weight: 600; }
+  .card-host { font-size: 10.5px; color: var(--faint); }
+
+  footer {
+    flex: none;
+    padding: 18px 20px 22px;
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    color: var(--faint);
+    font-size: 11.5px;
+  }
+  kbd {
+    display: inline-block;
+    min-width: 20px;
+    padding: 2px 6px;
+    margin: 0 1px;
+    border-radius: 6px;
+    background: var(--kbd-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font: 600 10.5px var(--font);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main>
+    <svg class="mark" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ring" x1="14" y1="12" x2="82" y2="86" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#8ea0ff"/>
+          <stop offset=".5" stop-color="#a78bfa"/>
+          <stop offset="1" stop-color="#67e8f9"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#8ea0ff" stop-opacity=".5"/>
+          <stop offset=".6" stop-color="#8ea0ff" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#8ea0ff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="core" x1="30" y1="24" x2="64" y2="72" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#272c49"/>
+          <stop offset="1" stop-color="#0b0d15"/>
+        </linearGradient>
+        <mask id="moon">
+          <rect width="96" height="96" fill="#000"/>
+          <circle cx="48" cy="48" r="29" fill="#fff"/>
+          <circle cx="62" cy="39" r="28" fill="#000"/>
+        </mask>
+      </defs>
+      <circle cx="48" cy="48" r="46" fill="url(#glow)"/>
+      <circle cx="48" cy="48" r="29" fill="url(#core)" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+      <circle cx="48" cy="48" r="29" fill="url(#ring)" mask="url(#moon)"/>
+      <circle cx="34" cy="58" r="2.2" fill="url(#ring)" opacity=".55"/>
+      <circle cx="70" cy="34" r="1.6" fill="#67e8f9" opacity=".8"/>
+      <circle cx="76" cy="56" r="1.2" fill="#a78bfa" opacity=".7"/>
+    </svg>
+    <h1>Shadow</h1>
+    <p class="tagline">Naviguez librement. Restez dans l'ombre.</p>
+
+    <form id="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>
+      </svg>
+      <input id="q" type="text" spellcheck="false" autocapitalize="off"
+             placeholder="Rechercher sur le web ou saisir une adresse" />
+      <button class="go" type="submit">Rechercher</button>
+    </form>
+
+    <div class="links">
+      <a class="card" href="https://github.com" style="--hue:265">
+        <span class="card-ico">G</span><span class="card-name">GitHub</span><span class="card-host">github.com</span>
+      </a>
+      <a class="card" href="https://www.youtube.com" style="--hue:355">
+        <span class="card-ico">Y</span><span class="card-name">YouTube</span><span class="card-host">youtube.com</span>
+      </a>
+      <a class="card" href="https://fr.wikipedia.org" style="--hue:205">
+        <span class="card-ico">W</span><span class="card-name">Wikipédia</span><span class="card-host">wikipedia.org</span>
+      </a>
+      <a class="card" href="https://news.ycombinator.com" style="--hue:28">
+        <span class="card-ico">H</span><span class="card-name">Hacker News</span><span class="card-host">ycombinator.com</span>
+      </a>
+      <a class="card" href="https://www.reddit.com" style="--hue:14">
+        <span class="card-ico">R</span><span class="card-name">Reddit</span><span class="card-host">reddit.com</span>
+      </a>
+      <a class="card" href="https://www.lemonde.fr" style="--hue:222">
+        <span class="card-ico">L</span><span class="card-name">Le Monde</span><span class="card-host">lemonde.fr</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <span><kbd>Ctrl</kbd>+<kbd>L</kbd> Barre d'adresse</span>
+    <span><kbd>Ctrl</kbd>+<kbd>T</kbd> Nouvel onglet</span>
+    <span><kbd>Ctrl</kbd>+<kbd>W</kbd> Fermer l'onglet</span>
+    <span><kbd>Ctrl</kbd>+<kbd>D</kbd> Favori</span>
+    <span><kbd>F12</kbd> Outils de développement</span>
+  </footer>
+
+<script>
+(() => {
+  // Petites étoiles décoratives
+  const stars = document.querySelector('.stars');
+  for (let i = 0; i < 42; i++) {
+    const s = document.createElement('span');
+    s.style.left = (Math.random() * 100).toFixed(2) + '%';
+    s.style.top = (Math.random() * 100).toFixed(2) + '%';
+    s.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
+    s.style.opacity = (0.08 + Math.random() * 0.3).toFixed(2);
+    if (Math.random() > 0.7) { s.style.width = s.style.height = '3px'; }
+    stars.appendChild(s);
+  }
+
+  const form = document.getElementById('search');
+  const input = document.getElementById('q');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) return;
+    if (/^(https?:\/\/|file:\/\/)/i.test(q)) {
+      location.href = q;
+    } else if (!/\s/.test(q) && /^[^\/]+\.[^\/]{2,}([\/?#].*)?$/.test(q)) {
+      location.href = 'https://' + q;
+    } else {
+      location.href = 'https://duckduckgo.com/?q=' + encodeURIComponent(q);
+    }
+  });
+})();
+</script>
+</body>
+</html>
